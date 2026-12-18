@@ -16,8 +16,8 @@ class RouletteScreen(remainingMs: Long, private val speciesIds: List<String>) :
 
     private companion object {
         const val SPIN_MS = 2600L
-        fun nameOf(id: String): Component =
-            Component.translatableWithFallback("cobblemon.species.$id.name", id.replaceFirstChar { it.uppercase() })
+                fun nameOf(id: String): Component =
+            Component.translatableWithFallback("cobblemon.species.${id.lowercase().replace(" ", "")}.name", id)
     }
 
     private var phase = Phase.IDLE
