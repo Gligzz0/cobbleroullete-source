@@ -8,15 +8,17 @@ import net.minecraft.server.level.ServerPlayer
 import kotlin.random.Random
 
 object Roulette {
-    /** Todos os Pokémon registrados no Cobblemon atual (inclui o que o Cobbleverse adicionar), menos a blacklist. */
+    /** Todos os Pokémon registrados no Cobblemon atual, menos a blacklist. */
     private fun pool(): List<Species> {
-        val bl = Config.data.blacklist.map { it.lowercase() }.toSet()
-        return PokemonSpecies.implementedSpecies.filter { it.resourceIdentifier.path !in bl }
+        val bl = Config.data.blacklist.map { it.lowercase().replace(" ", "") }.toSet()
+        return PokemonSpecies.species
+            .filter { it.name.lowercase().replace(" ", "") !in bl }
+            .distinctBy { it.name }
     }
 
     fun open(player: ServerPlayer) {
         val rem = Cooldowns.remaining(player.uuid, System.currentTimeMillis())
-        ServerPlayNetworking.send(player, StateS2C(rem, pool().map { it.resourceIdentifier.path }))
+        ServerPlayNetworking.send(player, StateS2C(rem, pool().map { it.name }))
     }
 
     fun roll(player: ServerPlayer) {
@@ -49,7 +51,7 @@ object Roulette {
         Cooldowns.stamp(player.uuid, now) // o timer só começa a contar a partir da roletada
         ServerPlayNetworking.send(
             player,
-            ResultS2C(true, species.resourceIdentifier.path, shiny, toPc, Config.cooldownMs)
+            ResultS2C(true, species.name, shiny, toPc, Config.cooldownMs)
         )
     }
 }
