@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleroulette",
+  "version": "${version}",
+  "name": "Cobble Roulette",
+  "description": "A cada 2 minutos, aperte Ç para roletar um Pokémon (com chance de shiny).",
+  "authors": ["you"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.cobbleroulette.CobbleRoulette"],
+    "client": ["dev.cobbleroulette.client.CobbleRouletteClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "cobblemon": ">=1.7.0"
+  }
+}

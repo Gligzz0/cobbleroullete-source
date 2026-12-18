@@ -1,0 +1,13 @@
+{
+  "key.categories.cobbleroulette": "Cobble Roulette",
+  "key.cobbleroulette.open": "Abrir roleta de Pokémon",
+  "screen.cobbleroulette.title": "Roleta de Pokémon",
+  "screen.cobbleroulette.roll": "Roletar!",
+  "screen.cobbleroulette.ready": "Pronto para roletar!",
+  "screen.cobbleroulette.timer": "Próxima roleta em %s",
+  "screen.cobbleroulette.spinning": "Roletando...",
+  "screen.cobbleroulette.shiny": "★ SHINY! ★",
+  "screen.cobbleroulette.party": "Enviado para a sua party",
+  "screen.cobbleroulette.pc": "Party cheia! Enviado para o PC",
+  "screen.cobbleroulette.full": "Party e PC cheios! Libere espaço."
+}
